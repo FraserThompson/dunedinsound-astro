@@ -105,9 +105,9 @@ export interface ProcessedEntry<C extends CollectionKey> {
 /**
  * Simple in-memory cache for processed entries.
  * 
- * Two-level cache:
- * 1. cachedCollection[collection] = Full sorted array of all entries in a collection
- * 2. cachedIndividual[collection][id] = Individual processed entry lookup
+ * Collection results are cached separately with and without content.
+ * Individual entries loaded with content have their own cache, while processed
+ * metadata can be reused regardless of how an entry was loaded.
  */
 type CachedIndividual = {
 	[collection: string]: {
@@ -118,17 +118,12 @@ type CachedIndividual = {
 declare global {
 	var __astro_collection_cache: { [collection: string]: ProcessedEntry<any>[] } | undefined;
 	var __astro_individual_cache: CachedIndividual | undefined;
+	var __astro_individual_content_cache: CachedIndividual | undefined;
 }
 
-// Initialize them on the global scope ONLY if they don't exist yet
-if (!globalThis.__astro_collection_cache) {
-	globalThis.__astro_collection_cache = {};
-	globalThis.__astro_individual_cache = {};
-}
-
-// Point your local variables to the invincible global cache
-const cachedCollection = globalThis.__astro_collection_cache;
-const cachedIndividual = globalThis.__astro_individual_cache!;
+const cachedCollection = globalThis.__astro_collection_cache ??= {};
+const cachedIndividual = globalThis.__astro_individual_cache ??= {};
+const cachedIndividualWithContent = globalThis.__astro_individual_content_cache ??= {};
 
 /**
  * Clear collection caches. Useful for dev mode when content changes.
@@ -136,6 +131,7 @@ const cachedIndividual = globalThis.__astro_individual_cache!;
 export function clearCollectionCache() {
 	Object.keys(cachedCollection).forEach(key => delete cachedCollection[key])
 	Object.keys(cachedIndividual).forEach(key => delete cachedIndividual[key])
+	Object.keys(cachedIndividualWithContent).forEach(key => delete cachedIndividualWithContent[key])
 	console.log('🔄 Collection cache cleared')
 }
 
@@ -144,7 +140,7 @@ export function clearCollectionCache() {
  *
  * Which fields are added depends on the collection type.
  *
- * It also caches the result so a collection will only ever be processed once.
+ * Results are cached separately for each content mode.
  *
  * @param name Name of the collection to load
  * @param filter optional filter method
@@ -156,7 +152,8 @@ export async function loadAndFormatCollection<C extends CollectionKey>(
 	filter?: (arg: ProcessedEntry<C>) => boolean,
 	content = false
 ): Promise<ProcessedEntry<C>[]> {
-	if (!cachedCollection[name]) {
+	const cacheKey = `${name}:${content ? 'content' : 'metadata'}`
+	if (!cachedCollection[cacheKey]) {
 		// We almost never render entries, so by default content is false.
 		const entries = await getCollection({ name: name, content: content })
 		const sortedEntries = sortCollectionByDate(entries).filter((thing) =>
@@ -165,7 +162,7 @@ export async function loadAndFormatCollection<C extends CollectionKey>(
 		const processedEntries = await Promise.all(
 			sortedEntries.map(async (entry, i) => await processEntry(entry, sortedEntries, i))
 		)
-		cachedCollection[name] = processedEntries
+		cachedCollection[cacheKey] = processedEntries
 
 		// Also populate individual entry cache for quick lookups
 		if (!cachedIndividual[name]) {
@@ -174,13 +171,19 @@ export async function loadAndFormatCollection<C extends CollectionKey>(
 		processedEntries.forEach((processed) => {
 			cachedIndividual[name][processed.entry.id] = processed
 		})
+		if (content) {
+			cachedIndividualWithContent[name] ??= {}
+			processedEntries.forEach((processed) => {
+				cachedIndividualWithContent[name][processed.entry.id] = processed
+			})
+		}
 	}
 
 	if (filter) {
-		return cachedCollection[name].filter(filter)
+		return cachedCollection[cacheKey].filter(filter)
 	}
 
-	return cachedCollection[name]
+	return cachedCollection[cacheKey]
 }
 
 /**
@@ -192,22 +195,8 @@ export async function loadAndFormatEntry<C extends keyof DataEntryMap>(
 	collection: C,
 	id: string
 ): Promise<ProcessedEntry<C>> {
-	// Check individual entry cache first
-	if (cachedIndividual[collection]?.[id]) {
-		return cachedIndividual[collection][id]
-	}
-
-	// Try find in collection cache
-	if (cachedCollection[collection]) {
-		//@ts-expect-error
-		const cachedResult = cachedCollection[collection].find((entry) => entry.entry.id === id)
-		if (cachedResult) {
-			if (!cachedIndividual[collection]) {
-				cachedIndividual[collection] = {}
-			}
-			cachedIndividual[collection][id] = cachedResult
-			return cachedResult
-		}
+	if (cachedIndividualWithContent[collection]?.[id]) {
+		return cachedIndividualWithContent[collection][id]
 	}
 
 	const fullEntry = await getEntry(collection, id)
@@ -219,11 +208,8 @@ export async function loadAndFormatEntry<C extends keyof DataEntryMap>(
 	//@ts-expect-error
 	const processedEntry: ProcessedEntry<C> = await processEntry(fullEntry)
 
-	// Cache the result
-	if (!cachedIndividual[collection]) {
-		cachedIndividual[collection] = {}
-	}
-	cachedIndividual[collection][id] = processedEntry
+	cachedIndividualWithContent[collection] ??= {}
+	cachedIndividualWithContent[collection][id] = processedEntry
 
 	return processedEntry
 }
@@ -241,13 +227,13 @@ export async function processEntry<C extends CollectionKey>(
 	entries?: any,
 	i?: number
 ): Promise<ProcessedEntry<C>> {
-	// Check if this specific entry is already cached
-	if (cachedIndividual[entry.collection]?.[entry.id]) {
-		return cachedIndividual[entry.collection][entry.id]
-	}
-
 	const prev = i === undefined || i + 1 === entries.length ? undefined : entries[i + 1]
 	const next = i === undefined || i === 0 ? undefined : entries[i - 1]
+
+	const cached = cachedIndividual[entry.collection]?.[entry.id] as ProcessedEntry<C> | undefined
+	if (cached) {
+		return i === undefined ? { ...cached, entry } : { ...cached, entry, prev, next }
+	}
 
 	let collectionExtra: CollectionExtraMap[C]
 
