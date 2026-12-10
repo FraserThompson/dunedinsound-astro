@@ -1,7 +1,7 @@
 ---
 /**
  * A general purpose dropdown menu.
- * 
+ *
  * Props:
  *  - menuTitle (optional): label shown in the button; defaults to the menu icon if omitted
  *  - className (optional): extra classes applied to the wrapper
@@ -74,6 +74,8 @@ export interface Props {
 	backgroundColor?: string
 	textColor?: string
 	highlightOnScroll?: boolean
+	style?: Partial<CSSStyleDeclaration>
+	buttonStyle?: Partial<CSSStyleDeclaration>
 }
 
 const {
@@ -90,7 +92,9 @@ const {
 	buttonHeightMobile,
 	backgroundColor,
 	textColor,
-	highlightOnScroll = false
+	highlightOnScroll = false,
+	style,
+	buttonStyle
 } = Astro.props
 
 const wrapperVars = assignInlineVars({
@@ -118,14 +122,14 @@ const menuVars = assignInlineVars({
 	class={`${dropdownWrapper} ${className}`}
 	data-direction={direction}
 	data-highlight-on-scroll={String(highlightOnScroll)}
-	style={wrapperVars}
+	style={{ ...wrapperVars, ...style }}
 >
 	<button
 		data-main-button
 		class={dropdownButtonWrapper}
 		aria-haspopup="true"
 		aria-expanded="false"
-		style={{ ...buttonVars }}
+		style={{ ...buttonVars, ...buttonStyle }}
 	>
 		<slot name="button">
 			{menuTitle}
@@ -134,48 +138,46 @@ const menuVars = assignInlineVars({
 	</button>
 
 	<ul data-main-menu class={`${dropdownMenu} ${direction}`} style={menuVars}>
-		{
-			list.map((item) => {
-				const hasSubmenu = item.submenu && item.submenu.length > 0
+		{list.map((item) => {
+			const hasSubmenu = item.submenu && item.submenu.length > 0
 
-				return (
-					<li class={dropdownLi} style={buttonVars}>
-						<a
-							class={`${dropdownLink} menuLink menu-title`}
-							style={buttonVars}
-							href={hasSubmenu ? '#' : item.href || '#'}
-							data-has-submenu={hasSubmenu ? 'true' : undefined}
-							data-submenu-button={hasSubmenu ? 'true' : undefined}
-							aria-expanded={hasSubmenu ? 'false' : undefined}
-						>
-							<p style={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>{item.title}</p>
-							{item.subtitle && <span style="margin-left:auto; color:#888">{item.subtitle}</span>}
-							{hasSubmenu && (
-								<NavArrowRight
-									class="submenu-arrow"
-									style={item.subtitle ? 'padding-left:0.5em;' : 'margin-left:auto; padding-left:0.5em;'}
-								/>
-							)}
-						</a>
-
+			return (
+				<li class={dropdownLi} style={buttonVars}>
+					<a
+						class={`${dropdownLink} menuLink menu-title`}
+						style={buttonVars}
+						href={hasSubmenu ? '#' : item.href || '#'}
+						data-has-submenu={hasSubmenu ? 'true' : undefined}
+						data-submenu-button={hasSubmenu ? 'true' : undefined}
+						aria-expanded={hasSubmenu ? 'false' : undefined}
+					>
+						<p style={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>{item.title}</p>
+						{item.subtitle && <span style="margin-left:auto; color:#888">{item.subtitle}</span>}
 						{hasSubmenu && (
-							<ul class={dropdownSubmenu} data-submenu style={menuVars}>
-								{item.submenu!.map((subItem) => (
-									<li class={dropdownLi} style={buttonVars}>
-										<a class={`${dropdownLink} menuLink menu-title`} href={subItem.href || '#'} style={buttonVars}>
-											<p style={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>
-												{subItem.title}
-											</p>
-											{subItem.subtitle && <span style="margin-left:auto; color:#888">{subItem.subtitle}</span>}
-										</a>
-									</li>
-								))}
-							</ul>
+							<NavArrowRight
+								class="submenu-arrow"
+								style={item.subtitle ? 'padding-left:0.5em;' : 'margin-left:auto; padding-left:0.5em;'}
+							/>
 						)}
-					</li>
-				)
-			})
-		}
+					</a>
+
+					{hasSubmenu && (
+						<ul class={dropdownSubmenu} data-submenu style={menuVars}>
+							{item.submenu!.map((subItem) => (
+								<li class={dropdownLi} style={buttonVars}>
+									<a class={`${dropdownLink} menuLink menu-title`} href={subItem.href || '#'} style={buttonVars}>
+										<p style={{ textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+											{subItem.title}
+										</p>
+										{subItem.subtitle && <span style="margin-left:auto; color:#888">{subItem.subtitle}</span>}
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
+				</li>
+			)
+		})}
 		<slot />
 	</ul>
 </dropdown-menu>
@@ -284,9 +286,8 @@ const menuVars = assignInlineVars({
 
 			if (!sections.length) return
 
-			const activeLink = sections
-				.filter((section) => section.target.getBoundingClientRect().top <= 0)
-				.at(-1)?.link ?? null
+			const activeLink =
+				sections.filter((section) => section.target.getBoundingClientRect().top <= 0).at(-1)?.link ?? null
 
 			this.querySelectorAll<HTMLAnchorElement>('.menuLink[href^="#"]').forEach((item) => {
 				const parentLi = item.closest('li')
@@ -336,7 +337,9 @@ const menuVars = assignInlineVars({
 				const scrollTargetElement = document.getElementById(scrollTarget.slice(1))
 				// Compatibility with sectionized blog articles.
 				// Scroll to top of section rather than header.
-				const sectionParent = scrollTargetElement?.parentElement?.classList.contains('heading') ? scrollTargetElement.parentElement : null
+				const sectionParent = scrollTargetElement?.parentElement?.classList.contains('heading')
+					? scrollTargetElement.parentElement
+					: null
 				if (scrollTargetElement || sectionParent) {
 					e.preventDefault()
 					e.stopPropagation()

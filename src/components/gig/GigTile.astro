@@ -8,6 +8,7 @@ import { artistsToString } from '@src/util/helpers'
 import { formattedDate, makeHash } from '@src/util/names'
 import type { ResponsiveImageSizes } from '../Image2.astro'
 import type { CollectionEntry } from 'astro:content'
+import GigPlaybackVisualizer from './GigPlaybackVisualizer'
 
 interface Props {
 	gig: CollectionEntry<'gig'> | ProcessedEntry<'gig'>
@@ -59,7 +60,6 @@ const id = processedEntry.entry.id
 		'data-sidebarid': makeHash(id)
 	}}
 >
-	<h6 style={{ marginBottom: '0px' }}>
-		{artistsToString(gigExtra.artists)}
-	</h6>
+	<h6 style={{ marginBottom: '0px' }}>{artistsToString(gigExtra.artists)}</h6>
+	<GigPlaybackVisualizer lineColor='rgba(255,255,255, 0.4)' gigId={id} client:only="preact" slot="center"/>
 </Tile>

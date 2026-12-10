@@ -15,7 +15,7 @@ interface Props {
 
 const { selected } = Astro.props
 
-const allBlogs = await getCollection('blog')
+const allBlogs = await getCollection({ name: 'blog', content: false })
 const blogsCount = allBlogs.length
 const flattenRelated = (artists?: any[]) => {
 	if (artists) {
@@ -46,35 +46,30 @@ const allVenues = processTags(allBlogs.map((blog) => [...flattenRelated(blog.dat
 
 <h2 class="padding noMargin">Filter by tag</h2>
 <span class={tagsWrapper}>
-	<a class={`${tagLink} ${!selected ? 'active' : ''}`} title="Reset filter" href="/blog">All ({blogsCount})</a>
-	{
-		Object.entries(allTags).map(([tag, count]) => (
-			<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
-				{tag} {`(${count})`}
-			</a>
-		))
-	}
+	<a class={`${tagLink} ${!selected ? 'active' : ''}`} title="Reset filter" href="/blog">
+		All ({blogsCount})
+	</a>
+	{Object.entries(allTags).map(([tag, count]) => (
+		<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
+			{tag} {`(${count})`}
+		</a>
+	))}
 </span>
 
 <h2 class="padding noMargin">Filter by venues</h2>
 <span class={tagsWrapper}>
-	{
-		Object.entries(allVenues).map(([tag, count]) => (
-			<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
-				{tag} {`(${count})`}
-			</a>
-		))
-	}
+	{Object.entries(allVenues).map(([tag, count]) => (
+		<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
+			{tag} {`(${count})`}
+		</a>
+	))}
 </span>
 
 <h2 class="padding noMargin">Filter by artist</h2>
 <span class={tagsWrapper}>
-	{
-		Object.entries(allArtists).map(([tag, count]) => (
-			<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
-				{tag} {`(${count})`}
-			</a>
-		))
-	}
+	{Object.entries(allArtists).map(([tag, count]) => (
+		<a class={`${tagLink} ${tag === selected ? 'active' : ''}`} title={tag} href={`/blog/tags/${toMachineName(tag)}/`}>
+			{tag} {`(${count})`}
+		</a>
+	))}
 </span>
-

@@ -260,7 +260,7 @@ const PlayerVisualizer: FunctionalComponent<Props> = ({
 	}, [wavesurfer, currentPeaks, backgroundColor, lineColor]);
 
 	return (
-		<div style={{ position: 'absolute', width: '100%', top: '0px', overflow: 'hidden' }}>
+		<div style={{ position: 'absolute', width: '100%', height: '100%', display: 'flex', alignItems: 'center', top: '0px', overflow: 'hidden' }}>
 			<canvas
 				ref={canvasRef}
 				style={{ display: 'block', width: '100%', maxWidth: '100%' }}

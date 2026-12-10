@@ -17,7 +17,7 @@ interface CollectionShufflersMap {
 let originCounts: { [key: string]: number } = {}
 
 // Get the origins list for the dropdown
-for (const artist of await getCollection('artist')) {
+for (const artist of await getCollection({ name: 'artist', content: false })) {
 	const origin = artist.data.origin || 'Dunedin'
 	if (!originCounts[origin]) originCounts[origin] = 0
 	originCounts[origin]++

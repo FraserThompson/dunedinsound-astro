@@ -45,5 +45,8 @@ export default defineConfig({
 				ignored: ignoredDirs
 			}
 		}
-	}
+	},
+	experimental: {
+		collectionStorageDrivers: true,
+	},
 })

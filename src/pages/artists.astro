@@ -7,6 +7,7 @@ import VirtualizedList from '@src/components/VirtualizedList.astro'
 import { makeHash } from '@src/util/names'
 import ShuffleFilters from '@src/components/ShuffleFilters.astro'
 import { headerHeightMobile, theme } from '@src/Theme.css'
+import GigPlaybackVisualizer from '@src/components/gig/GigPlaybackVisualizer'
 
 const artists = await loadAndFormatCollection('artist')
 
@@ -50,6 +51,7 @@ const artistShufflers = Shufflers['artist']
 						{artist.entry.data.title} {artist.entry.data.origin ? '(' + artist.entry.data.origin + ')' : ''}
 					</span>
 					<span class="gigCount">{artist.extra.gigCount}</span>
+					<GigPlaybackVisualizer lineColor='rgba(255,255,255, 0.4)' artistId={artist.entry.id} client:only="preact" />
 				</a>
 			))
 		}

@@ -16,6 +16,7 @@ import ArtistsMenu from './ArtistsMenu.astro'
 import { artistsToString } from '@src/util/helpers'
 import SeriesIndicator from '../SeriesIndicator.astro'
 import GigsYearDropdown from './GigsYearDropdown.astro'
+import GigPlaybackVisualizer from './GigPlaybackVisualizer'
 
 interface Props {
 	selected?: string
@@ -59,6 +60,7 @@ const { selected } = Astro.props
 											>
 												{gig.entry.data.title}
 											</a>
+											<GigPlaybackVisualizer lineColor='rgba(255,255,255, 0.4)' gigId={gig.entry.id} client:only="preact" />
 											{gig.entry.id === selected && <ArtistsMenu artists={gig.extra.artists} transition:persist />}
 										</li>
 									))}

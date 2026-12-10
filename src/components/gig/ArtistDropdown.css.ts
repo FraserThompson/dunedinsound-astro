@@ -12,6 +12,12 @@ export const artistExtraWrapper = style({
 	top: '3px'
 })
 
+export const artistPlayButtonWrapper = style({
+	position: 'absolute',
+	left: 0,
+	bottom: 0,
+})
+
 export const artistDropdownLink = style([
 	MenuLinkWrapper({ layout: 'vertical' }),
 	{
@@ -28,7 +34,7 @@ export const artistDropdownLink = style([
 				right: 0
 			},
 			'&.seeOther:hover': {
-				color: `${theme.color.darkText} !important`,
+				color: `${theme.color.darkText} !important`
 			}
 		}
 	}
@@ -36,7 +42,7 @@ export const artistDropdownLink = style([
 
 export const artistDropdownLi = style([
 	{
-		height: '60px',
+		minHeight: '65px',
 		minWidth: '320px',
 		position: 'relative',
 		paddingLeft: '0',

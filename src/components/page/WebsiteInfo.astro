@@ -9,8 +9,8 @@ import { loadAndFormatCollection } from '@src/util/collection'
 const currentYear = new Date().getFullYear()
 
 const gigs = await loadAndFormatCollection('gig')
-const artists = await getCollection('artist')
-const venues = await getCollection('venue')
+const artists = await getCollection({ name: 'artist', content: false })
+const venues = await getCollection({ name: 'venue', content: false })
 
 const counts = gigs.reduce(
 	(acc, gig) => {

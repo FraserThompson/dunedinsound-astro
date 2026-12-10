@@ -190,7 +190,7 @@ export async function getResponsiveImagesByDir(
 								invalidCachedData = true
 								break
 							}
-							images[key] = new ResponsiveImage(imgData.srcs, imgData.alt)
+							images[key] = new ResponsiveImage(imgData.srcs, alt ?? imgData.alt)
 						}
 
 						if (!invalidCachedData) {
@@ -211,7 +211,7 @@ export async function getResponsiveImagesByDir(
 							console.warn(`Invalid cached image data for ${key} in ${dir}, skipping`)
 							continue
 						}
-						images[key] = new ResponsiveImage(imgData.srcs, imgData.alt)
+						images[key] = new ResponsiveImage(imgData.srcs, alt ?? imgData.alt)
 					}
 
 					// If no valid images after reconstruction, return undefined

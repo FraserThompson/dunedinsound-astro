@@ -8,7 +8,7 @@
  */
 import type { ProcessedEntry } from '@src/util/collection'
 import type { ResponsiveImage } from '@src/util/ResponsiveImage'
-import { artistWrapper } from './ArtistMedia.css'
+import { artistWrapper, playButtonWrapper } from './ArtistMedia.css'
 import Divider from '../Divider.astro'
 import ImageGallery from '../ImageGallery.astro'
 import ImageGalleryLightbox from '../ImageGalleryLightbox.astro'
@@ -16,6 +16,8 @@ import FlexGridContainer from '../FlexGridContainer.astro'
 import LiteYoutube from '../LiteYoutube.astro'
 import { theme } from '../../Theme.css'
 import TextContainer from '../TextContainer.astro'
+import GigPlaybackVisualizer from './GigPlaybackVisualizer'
+import ArtistPlayButton from './ArtistPlayButton'
 
 interface Props {
 	entry: ProcessedEntry<'gig'>
@@ -27,32 +29,43 @@ const entryExtra = entry.extra
 const entryData = entry.entry.data
 ---
 
-{
-	entryExtra.artists.map((artist, i) => (
-		<div class={`artist ${artistWrapper}`} id={artist.entry.id}>
-			<Divider
-				href={`#${artist.entry.id}`}
-				sticky={true}
-				topMobile={theme.dimensions.headerHeightMobile}
-				top={theme.dimensions.headerHeight}
-			>
-				{artist.entry.data.title}
-			</Divider>
-			{entryData.artists[i].description && (
-				<TextContainer light={true} style={{ fontSize: '16px' }}>
-					<p>
-						<Fragment set:html={entryData.artists[i].description} />
-					</p>
-				</TextContainer>
-			)}
-			<FlexGridContainer grid={{ xs: 12, md: 6 }} maxWidth="1080px" justifyContent="center">
-				{entryData.artists[i].vid?.map((vid) => (
-					<LiteYoutube videoid={vid.link} loadAPI={true} />
-				))}
-			</FlexGridContainer>
-			{artistImages[artist.entry.id] && <ImageGallery noLightbox={true} images={artistImages[artist.entry.id]} />}
-		</div>
-	))
-}
+{entryExtra.artists
+	.filter(
+		(artist, i) => artistImages[artist.entry.id].length || entryData.artists[i].vid || entryData.artists[i].description
+	)
+	.map((artist, i) => {
+		const audio = entryExtra.media.audio.find((audio) => audio.artist?.id === artist.entry.id)
+		return (
+			<div class={`artist ${artistWrapper}`} id={artist.entry.id}>
+				<Divider
+					href={`#${artist.entry.id}`}
+					sticky={true}
+					topMobile={theme.dimensions.headerHeightMobile}
+					top={theme.dimensions.headerHeight}
+				>
+					{audio && (
+						<div class={playButtonWrapper}>
+							<ArtistPlayButton track={audio} client:only="preact" />
+						</div>
+					)}
+					{audio && <GigPlaybackVisualizer artistId={artist.entry.id} gigId={entry.entry.id} client:only="preact" />}
+					<span style={{ marginLeft: audio ? '30px' : '0px' }}>{artist.entry.data.title}</span>
+				</Divider>
+				{entryData.artists[i].description && (
+					<TextContainer light={true} style={{ fontSize: '16px' }}>
+						<p>
+							<Fragment set:html={entryData.artists[i].description} />
+						</p>
+					</TextContainer>
+				)}
+				<FlexGridContainer grid={{ xs: 12, md: 6 }} maxWidth="1080px" justifyContent="center">
+					{entryData.artists[i].vid?.map((vid) => (
+						<LiteYoutube videoid={vid.link} loadAPI={true} />
+					))}
+				</FlexGridContainer>
+				{artistImages[artist.entry.id] && <ImageGallery noLightbox={true} images={artistImages[artist.entry.id]} />}
+			</div>
+		)
+	})}
 
 <ImageGalleryLightbox transition:persist />

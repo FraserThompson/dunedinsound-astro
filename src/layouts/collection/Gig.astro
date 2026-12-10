@@ -137,7 +137,8 @@ const hasArtistMedia = galleryCount === 1 ? !uncategorizedImages.length : galler
 {hasArtistMedia && (
 	<>
 		{entryData.artists.length > 1 ||
-		entryExtra.artists[0].entry.data.links || entryExtra.artists[0].extra.gigCount > 1 ? (
+		entryExtra.artists[0].entry.data.links ||
+		entryExtra.artists[0].extra.gigCount > 1 ? (
 			<ArtistDropdown entry={entry} />
 		) : null}
 		<ArtistMedia entry={entry} artistImages={entryMedia.artistImages} />

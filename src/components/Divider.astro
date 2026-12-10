@@ -72,13 +72,11 @@ const dividerVars = assignInlineVars({
 ---
 
 <div class={`${dividerWrapper[sticky ? 'sticky' : 'normal']} ${className}`} style={dividerVars}>
-	{
-		href && (
-			<a class="dividerLink" href={href} data-smoothscroll={smoothScroll}>
-				<slot />
-			</a>
-		)
-	}
+	{href && (
+		<a class="dividerLink flex" style={{ alignItems: 'center' }} href={href} data-smoothscroll={smoothScroll}>
+			<slot />
+		</a>
+	)}
 	{!href && <slot />}
 </div>
 

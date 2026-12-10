@@ -19,11 +19,10 @@ const { disableUrlUpdates } = Astro.props
 <image-gallery-lightbox data-disable-url-updates={disableUrlUpdates ? 'true' : 'false'} hidden></image-gallery-lightbox>
 
 <script>
-	import lightGallery from 'lightgallery'
+	import lightGallery, { type LightGallery } from 'lightgallery'
 	import lgZoom from 'lightgallery/plugins/zoom'
 	import { navigate } from 'astro:transitions/client'
 	import { imageGalleryUpdatedEventName } from '@src/util/events'
-	import type { LightGallery } from '@node_modules/lightgallery/lightgallery'
 
 	class ImageGalleryLightbox extends HTMLElement {
 		lightbox: LightGallery | null = null

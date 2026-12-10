@@ -24,6 +24,8 @@ class PlayerEngine {
 	private ws: WaveSurfer | null = null
 	private regions: RegionsPluginInstance | null = null
 	private currentTrackId: string | null = null
+	private pageTitle: string | null = null
+	private playingTitle: string | null = null
 
 	private loadRequestId: string | null = null
 	private pendingPlayRequestId: string | null = null
@@ -70,11 +72,23 @@ class PlayerEngine {
 	private bindEvents() {
 		if (!this.ws) return
 
-		this.ws.on("play", () => updatePlayerState({ playing: true, ready: true, loading: false }))
-		this.ws.on("pause", () => updatePlayerState({ playing: false }))
+		this.ws.on("play", () => {
+			updatePlayerState({ playing: true, ready: true, loading: false })
+			this.updateDocumentTitle()
+		})
+		this.ws.on("pause", () => {
+			updatePlayerState({ playing: false })
+			this.restoreDocumentTitle()
+		})
 		this.ws.on("load", () => updatePlayerState({ loading: true, ready: false, playing: false }))
 		this.ws.on("finish", () => this.next(true))
 		this.ws.on("audioprocess", (time) => updatePlayerState({ currentTime: time }))
+
+		document.addEventListener("astro:after-swap", () => {
+			this.pageTitle = null
+			this.playingTitle = null
+			if (this.ws?.isPlaying()) this.updateDocumentTitle()
+		})
 
 		this.ws.on("ready", (duration) => {
 			if (duration < 1) return
@@ -100,6 +114,26 @@ class PlayerEngine {
 				}
 			}
 		})
+	}
+
+	private updateDocumentTitle() {
+		const state = playerState.get()
+		const track = state.playlist[state.selectedTrack]
+		if (!track) return
+
+		if (this.playingTitle === null || document.title !== this.playingTitle) {
+			this.pageTitle = document.title
+		}
+		this.playingTitle = `${track.title} | ${this.pageTitle}`
+		document.title = this.playingTitle
+	}
+
+	private restoreDocumentTitle() {
+		if (this.playingTitle !== null && document.title === this.playingTitle && this.pageTitle !== null) {
+			document.title = this.pageTitle
+		}
+		this.pageTitle = null
+		this.playingTitle = null
 	}
 
 	/**

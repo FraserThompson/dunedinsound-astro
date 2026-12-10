@@ -1,4 +1,23 @@
-onlyBuiltDependencies:
-  - better-sqlite3
-  - esbuild
-  - sharp
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  sharp: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@astrojs/collection-storage-sqlite@0.1.0'
+  - '@astrojs/internal-helpers@0.14.0'
+  - '@astrojs/markdown-remark@7.4.0'
+  - '@astrojs/markdown-satteri@0.5.0'
+  - '@astrojs/mdx@8.2.0'
+  - '@astrojs/preact-renderer@0.1.5'
+  - '@astrojs/preact@6.1.7'
+  - '@astrojs/runtime@0.1.4'
+  - '@astrojs/vite-plugin-astro@0.1.5'
+  - '@cloudflare/workers-types@5.20261209.1'
+  - '@cloudflare/workers-utils@0.64.0'
+  - '@types/node@26.6.12'
+  - astro@7.5.0
+  - cssnano@10.1.1
+  - mapbox-gl@3.37.0
+  - miniflare@5.20261208.1
+  - wrangler@4.173.1

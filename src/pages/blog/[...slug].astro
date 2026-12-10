@@ -4,7 +4,7 @@ import Blog from '../../layouts/collection/Blog.astro'
 import BaseLayout from '@src/layouts/base/BaseLayout.astro'
 
 export async function getStaticPaths() {
-	const entries = await loadAndFormatCollection('blog')
+	const entries = await loadAndFormatCollection('blog', undefined, true)
 	return Promise.all(
 		entries.map(async (entry) => {
 			const images = await getEntryImages(entry.entry)

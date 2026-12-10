@@ -2,10 +2,11 @@
 import type { ProcessedEntry } from '@src/util/collection'
 import DropdownMenu from '../DropdownMenu.astro'
 import { hasArtistPage, socialLinksToMenuItems } from '@src/util/helpers'
-import { artistDropdownLink, artistDropdownLi, artistExtraWrapper } from './ArtistDropdown.css'
+import { artistDropdownLink, artistDropdownLi, artistExtraWrapper, artistPlayButtonWrapper } from './ArtistDropdown.css'
 import { theme } from '../../Theme.css'
 import { SocialLinkImage } from '../SocialLinks.css'
 import ChevronRightIcon from '~icons/iconoir/nav-arrow-right'
+import ArtistPlayButton from './ArtistPlayButton'
 
 interface Props {
 	entry: ProcessedEntry<'gig'>
@@ -17,15 +18,17 @@ const entryExtra = entry.extra
 
 <DropdownMenu
 	direction="down"
-	buttonWidth="100%"
+	buttonWidth="calc(100% - 30px)"
+	buttonStyle={{ position: 'relative', left: '30px' }}
 	top={theme.dimensions.headerHeight}
 	buttonHeight={theme.dimensions.subheaderHeight}
 	topMobile={theme.dimensions.headerHeightMobile}
 	backgroundColor="white"
 	textColor="black"
 >
-	{
-		entryExtra.artists.map((artist) => (
+	{entryExtra.artists.map((artist) => {
+		const audio = entryExtra.media.audio.find((audio) => audio.artist?.id === artist.entry.id)
+		return (
 			<li class={`${artistDropdownLi} artistMenuLi`}>
 				<a class={`${artistDropdownLink} menuLink`} title={artist.entry.data.title} href={`#${artist.entry.id}`}>
 					{artist.entry.data.title}
@@ -54,7 +57,12 @@ const entryExtra = entry.extra
 						</small>
 					</a>
 				)}
+				{audio && (
+					<div class={artistPlayButtonWrapper}>
+						<ArtistPlayButton track={audio} client:only="preact" />
+					</div>
+				)}
 			</li>
-		))
-	}
+		)
+	})}
 </DropdownMenu>

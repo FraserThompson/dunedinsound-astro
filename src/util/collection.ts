@@ -147,14 +147,18 @@ export function clearCollectionCache() {
  * It also caches the result so a collection will only ever be processed once.
  *
  * @param name Name of the collection to load
+ * @param filter optional filter method
+ * @param content pass true to also load content if you want to render it.
  * @returns Array of ProcessedEntry's.
  */
 export async function loadAndFormatCollection<C extends CollectionKey>(
 	name: C,
-	filter?: (arg: ProcessedEntry<C>) => boolean
+	filter?: (arg: ProcessedEntry<C>) => boolean,
+	content = false
 ): Promise<ProcessedEntry<C>[]> {
 	if (!cachedCollection[name]) {
-		const entries = await getCollection(name)
+		// We almost never render entries, so by default content is false.
+		const entries = await getCollection({ name: name, content: content })
 		const sortedEntries = sortCollectionByDate(entries).filter((thing) =>
 			'hidden' in thing.data ? !thing.data.hidden : true
 		)
@@ -338,9 +342,11 @@ export async function getGigExtra(
 	const series = entry.data.series && (await loadAndFormatEntry('series', entry.data.series.id))
 
 	// Find gigs which mention related artists
-	const relatedBlogs = await getCollection('blog', (blog) =>
-		blog.data.relatedGigs?.find((gig) => gig.id === entry.id)
-	)
+	const relatedBlogs = await getCollection({
+		name: 'blog',
+		content: false,
+		filter: (blog) => blog.data.relatedGigs?.find((gig) => gig.id === entry.id)
+	})
 
 	const media = await getGigMedia(entry)
 
@@ -363,7 +369,11 @@ export async function getSeriesExtra(
 	entry: CollectionEntry<'series'>
 ): Promise<CollectionExtraMap['series']> {
 
-	const seriesGigs = await getCollection('gig', (gig) => gig.data.series && gig.data.series.id === entry.id)
+	const seriesGigs = await getCollection({
+		name: 'gig',
+		content: false,
+		filter: (gig) => gig.data.series && gig.data.series.id === entry.id
+	})
 
 	// Array of covers from last 4 gigs in this series
 	//const cover = (await Promise.all(seriesGigs.slice(0, 4).map(async (gig) => await getCover(gig)))).filter((covers) => covers !== undefined).map((covers) => covers[0])
@@ -387,12 +397,16 @@ export async function getBlogExtra(
 	const currentTags = new Set((entry.data.tags || []).map((tag) => tag.toLowerCase()))
 
 	const relatedBlogsByTags = (
-		await getCollection('blog', (blog) => {
-			if (blog.id === entry.id) return false
-			if (blog.data.hidden || blog.data.draft) return false
+		await getCollection({
+			name: 'blog',
+			content: false,
+			filter: (blog) => {
+				if (blog.id === entry.id) return false
+				if (blog.data.hidden || blog.data.draft) return false
 
-			const blogTags = blog.data.tags || []
-			return blogTags.some((tag) => currentTags.has(tag.toLowerCase()))
+				const blogTags = blog.data.tags || []
+				return blogTags.some((tag) => currentTags.has(tag.toLowerCase()))
+			}
 		})
 	)
 		.sort((a, b) => {
@@ -420,11 +434,13 @@ export async function getBlogExtra(
 		: undefined
 
 	// Find gigs which mention related artists
-	const relatedGigsByArtist = await getCollection('gig', (gig) =>
-		gig.data.artists?.find((artist) =>
+	const relatedGigsByArtist = await getCollection({
+		name: 'gig',
+		content: false,
+		filter: (gig) => gig.data.artists?.find((artist) =>
 			entry.data.relatedArtists?.find((relatedArtist) => relatedArtist.id === artist.id.id)
 		)
-	)
+	})
 
 	// Filter out duplicates
 	const relatedSpecifiedGigs =
@@ -543,7 +559,11 @@ export async function getArtistExtra(
 	const artistId = entry.id
 
 	// Get the latest gig featuring this artist
-	const artistGigs = (await getCollection('gig', (gig) => gig.data.artists.find((gigArtist) => gigArtist.id.id === artistId))).sort(
+	const artistGigs = (await getCollection({
+		name: 'gig',
+		content: false,
+		filter: (gig) => gig.data.artists.find((gigArtist) => gigArtist.id.id === artistId)
+	})).sort(
 		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 	);
 
@@ -581,7 +601,11 @@ export async function getVenueExtra(
 	entry: CollectionEntry<'venue'>
 ): Promise<CollectionExtraMap['venue']> {
 	const venueId = entry.id
-	const venueGigs = await getCollection('gig', (gig) => gig.data.venue.id === venueId)
+	const venueGigs = await getCollection({
+		name: 'gig',
+		content: false,
+		filter: (gig) => gig.data.venue.id === venueId
+	})
 	const defaultPath = getEntryPath(entry.data.title, entry.collection)
 
 	return {
@@ -741,58 +765,65 @@ export async function getGigMedia(entry: CollectionEntry<'gig'>): Promise<GigMed
 	const artistDirs = crawled
 		.filter((dir) => {
 			const basename = path.basename(dir)
-			return basename !== 'cover' && basename !== '_uncategorized' && basename !== entry.id
+			return basename !== 'cover' && basename !== entry.id
 		})
-		.sort((a, b) => artistIds.indexOf(path.basename(a)) - artistIds.indexOf(path.basename(b)))
+		.sort((a, b) => {
+			const rank = (dir: string) => {
+				const id = path.basename(dir)
+				if (id === '_uncategorized') return artistIds.length + 1
+				const index = artistIds.indexOf(id)
+				return index === -1 ? artistIds.length : index
+			}
+
+			return rank(a) - rank(b)
+		})
 
 	let imageCount = 0
 
 	// Get all media from each subdirectory
-	await Promise.all(
-		artistDirs.map(async (artistDir) => {
-			const artistId = path.basename(artistDir);
+	for (const artistDir of artistDirs) {
+		const artistId = path.basename(artistDir);
 
-			const artistEntry = await loadAndFormatEntry("artist", artistId)
-
-			const responsiveImages = await getResponsiveImagesByDir(artistDir, artistId);
+		// Not a real artist. Get the images then move on.
+		if (artistId === '_uncategorized') {
+			const responsiveImages = await getResponsiveImagesByDir(artistDir, `${entryData.title}`);
 			artistImages[artistId] = responsiveImages ? Object.values(responsiveImages) : [];
-
 			imageCount += artistImages[artistId].length
+			continue;
+		}
 
-			const audioFiles = (
-				await new fdir({
-					pathSeparator: '/',
-					includeBasePath: true
-				})
-					.glob(`**@(mp3|json)`)
-					.crawl(artistDir)
-					.withPromise()
-			).map((src) => `/${src}`);
+		// Get the full entry for its metadata
+		const artistEntry = await loadAndFormatEntry("artist", artistId)
 
-			if (audioFiles.length) {
-				const gig = entryToMinimal(entry)
-				const artist = artistEntry ? { ...entryToMinimal(artistEntry.entry), hidden: !hasArtistPage(artistEntry) } : undefined
-				const venue = venueEntry ? entryToMinimal(venueEntry) : undefined
-				const title = path.basename(audioFiles[0])
-				audio.push({
-					title,
-					files: audioFiles,
-					id: getPlayerAudioId(audioFiles),
-					gig,
-					artist,
-					venue,
-					tracklist: entryData.artists.find((artist) => artist.id.id === artistId)?.tracklist
-				});
-			}
-		})
-	);
+		const responsiveImages = await getResponsiveImagesByDir(artistDir, `${artistEntry.entry.data.title} at ${entryData.title}`);
+		artistImages[artistId] = responsiveImages ? Object.values(responsiveImages) : [];
+		imageCount += artistImages[artistId].length
 
-	if (audio.length) {
-		audio.sort(
-			(a, b) =>
-				artistIds.indexOf(a.artist?.id || '')
-				- artistIds.indexOf(b.artist?.id || '')
-		)
+		const audioFiles = (
+			await new fdir({
+				pathSeparator: '/',
+				includeBasePath: true
+			})
+				.glob(`**@(mp3|json)`)
+				.crawl(artistDir)
+				.withPromise()
+		).map((src) => `/${src}`);
+
+		if (audioFiles.length) {
+			const gig = entryToMinimal(entry)
+			const artist = artistEntry ? { ...entryToMinimal(artistEntry.entry), hidden: !hasArtistPage(artistEntry) } : undefined
+			const venue = venueEntry ? entryToMinimal(venueEntry) : undefined
+			const title = path.basename(audioFiles[0])
+			audio.push({
+				title,
+				files: audioFiles,
+				id: getPlayerAudioId(audioFiles),
+				gig,
+				artist,
+				venue,
+				tracklist: entryData.artists.find((artist) => artist.id.id === artistId)?.tracklist
+			});
+		}
 	}
 
 	return { artistImages, audio, imageCount }

@@ -4,7 +4,7 @@ import Page from '@src/layouts/collection/Page.astro'
 import { loadAndFormatCollection } from '@src/util/collection.ts'
 
 export async function getStaticPaths() {
-	const entries = await loadAndFormatCollection('page')
+	const entries = await loadAndFormatCollection('page', undefined, true)
 	return entries.map((entry) => ({
 		params: { slug: entry.extra.slug },
 		props: {
@@ -17,7 +17,7 @@ const { entry } = Astro.props
 ---
 
 <BaseLayout
-	poo={{ 
+	poo={{
 		title: entry.entry.data.title,
 		description: entry.extra.metaDescription,
 		collection: entry.entry.collection

@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content'
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders'
+import { sqlite } from '@astrojs/collection-storage-sqlite';
 
 // Intended to describe and provide links to resources on other websites
 const externalResource = z.object({
@@ -53,7 +54,8 @@ const Gig = defineCollection({
 		intro: z.string().optional(),
 		feature_vid: z.string().optional(),
 		series: reference('series').optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 // Series
@@ -84,7 +86,8 @@ const Venue = defineCollection({
 		hidden: z.boolean().optional(),
 		allAges: z.boolean().optional(),
 		aliases: z.array(reference('venue')).optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 // Artist
@@ -100,7 +103,8 @@ const Artist = defineCollection({
 		died: z.date().optional(),
 		hidden: z.boolean().optional(),
 		aliases: z.array(reference('artist')).optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 // Blog
@@ -121,7 +125,8 @@ const Blog = defineCollection({
 		relatedSeries: z.array(reference('series')).optional(),
 		relatedArtists: z.array(reference('artist')).optional(),
 		relatedVenues: z.array(reference('venue')).optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 // Vault Session
@@ -134,7 +139,8 @@ const VaultSession = defineCollection({
 		full_video: z.string(),
 		description: z.string(),
 		tracklist: z.array(gigTrack).optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 // Page
@@ -143,7 +149,8 @@ const Page = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		stickyHeaders: z.boolean().optional()
-	})
+	}),
+	storage: sqlite({ url: 'file:collections.db' }),
 })
 
 export const collections = {

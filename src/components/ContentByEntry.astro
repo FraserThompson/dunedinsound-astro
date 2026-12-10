@@ -108,62 +108,58 @@ const hasInfo =
 	{'allAges' in entryData && entryData.allAges && <AllAgesIndicator slot="customContent" className={allAgesWrapper} />}
 	<!-- description/audioculture quote and link to references of this -->
 	{
-		(
-			<Fragment slot={hasInfo ? 'subtitle' : ''}>
-				{entryData.description && (
-					<p>
-						<strong>Summary</strong>
-						<br />
-						<Fragment set:html={entryData.description} />
-					</p>
-				)}
-				{hasAudioculture && (
-					<blockquote style={{ fontSize: '16px' }} cite={entryData.links?.audioculture?.link}>
-						"{entryData.links?.audioculture?.snippet}" -{' '}
-						<a
-							href={entryData.links?.audioculture?.link}
-							title={`Read about ${entryData.title} at Audioculture`}
-							target="_blank"
-						>
-							Audioculture
-						</a>
-					</blockquote>
-				)}
-				{entryData.links && (
-					<div>
-						<SocialLinks links={entryData.links} />
-					</div>
-				)}
-				{!!allReferences.length && (
-					<div>
-						<strong>{collection === 'venue' ? 'Other venues at this location' : 'See also'}</strong>
-						<ul style={{ marginTop: '0px' }}>
-							{allReferences.map((thing) => (
-								<li>
-									<a href={thing.extra.absolutePath}>
-										{thing.entry.data.title}{' '}
-										{thing.entry.collection === 'venue' &&
-											(thing.extra.lifetimeString ? `(${thing.extra.lifetimeString})` : '(Present)')}
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				)}
-			</Fragment>
-		)
+		<Fragment slot={hasInfo ? 'subtitle' : ''}>
+			{entryData.description && (
+				<p>
+					<strong>Summary</strong>
+					<br />
+					<Fragment set:html={entryData.description} />
+				</p>
+			)}
+			{hasAudioculture && (
+				<blockquote style={{ fontSize: '16px' }} cite={entryData.links?.audioculture?.link}>
+					"{entryData.links?.audioculture?.snippet}" -{' '}
+					<a
+						href={entryData.links?.audioculture?.link}
+						title={`Read about ${entryData.title} at Audioculture`}
+						target="_blank"
+					>
+						Audioculture
+					</a>
+				</blockquote>
+			)}
+			{entryData.links && (
+				<div>
+					<SocialLinks links={entryData.links} />
+				</div>
+			)}
+			{!!allReferences.length && (
+				<div>
+					<strong>{collection === 'venue' ? 'Other venues at this location' : 'See also'}</strong>
+					<ul style={{ marginTop: '0px' }}>
+						{allReferences.map((thing) => (
+							<li>
+								<a href={thing.extra.absolutePath}>
+									{thing.entry.data.title}{' '}
+									{thing.entry.collection === 'venue' &&
+										(thing.extra.lifetimeString ? `(${thing.extra.lifetimeString})` : '(Present)')}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+		</Fragment>
 	}
 	<!-- active indicator -->
 	<div slot="customContent" class={contentByEntryActiveWrapper}>
 		<ActiveIndicator entry={entry} />
 	</div>
-	{
-		entryExtra.gigCount > artistPlayerThreshold && (
-			<div slot="customContent" class={artistPlaylistWrapper}>
-				<ShortcutIcon title={`OPEN IN PLAYER`} href={`/player/${collection}/${entry.entry.id}`} />
-			</div>
-		)
-	}
+	{entryExtra.gigCount > artistPlayerThreshold && (
+		<div slot="customContent" class={artistPlaylistWrapper}>
+			<ShortcutIcon title={`OPEN IN PLAYER`} href={`/player/${collection}/${entry.entry.id}`} />
+		</div>
+	)}
 	<slot name="banner" slot={hasBanner ? 'background' : ''} />
 </Banner>
 <Divider
@@ -175,7 +171,7 @@ const hasInfo =
 	height={theme.dimensions.subheaderHeight}
 	zIndex={'7'}
 >
-	<h3 style={{ marginBottom: 0, textAlign: 'right' }}>{entryData.title}</h3>
+	<h3 style={{ marginBottom: 0, textAlign: 'right', marginLeft: 'auto' }}>{entryData.title}</h3>
 </Divider>
 <ContentTabs tabs={tabs}>
 	<div data-tabid="gigs">
@@ -189,108 +185,95 @@ const hasInfo =
 			top={theme.dimensions.subheaderHeight}
 			list={getGigYearDropdownItems(sortedGigs)}
 		/>
-		{
-			collection === 'venue' && !!thisReferences.length && (
-				<Divider sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
-					{referencesTimespanString(thisReferences)}
-				</Divider>
-			)
-		}
-		{
-			collection === 'venue' &&
-				thisReferences.map((thing) => (
-					<Tile
-						responsiveImage={thing.extra.cover}
-						backgroundStyle="center"
-						href={thing.extra.absolutePath}
-						containerHeight="30vh"
-					>
+		{collection === 'venue' && !!thisReferences.length && (
+			<Divider sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
+				{referencesTimespanString(thisReferences)}
+			</Divider>
+		)}
+		{collection === 'venue' &&
+			thisReferences.map((thing) => (
+				<Tile
+					responsiveImage={thing.extra.cover}
+					backgroundStyle="center"
+					href={thing.extra.absolutePath}
+					containerHeight="30vh"
+				>
+					<h4 class="center" style={{ marginBottom: 0, color: 'white' }}>
+						At this location from {timespanString(thing.entry.data.date, thing.entry.data.died)}
+					</h4>
+					<h3 class="center" style={{ marginBottom: 0 }}>
+						{thing.entry.data.title}
+					</h3>
+					<h4 class="center">{thing.extra.gigCount} gigs</h4>
+				</Tile>
+			))}
+		{Object.entries(sortedGigs)
+			.reverse()
+			.map(([year, gigs]) => (
+				<div class={`${yearWrapper}`} id={`h${year}`}>
+					<Divider href={`#y${year}`} sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
+						{year} ({gigs?.count})
+					</Divider>
+					<FlexGridContainer grid={gigs && gigs.count <= 4 ? { xs: 12, md: 6 } : { xs: 12, md: 6, lg: 3 }}>
+						{Object.values(gigs?.gigs)
+							.reduce((acc, monthGroup) => {
+								return [...acc, ...Object.values(monthGroup)]
+							}, [])
+							.map((gig) => (
+								<GigTile gig={gig} backgroundStyle="center" responsiveImageSizes={'smallGrid'} />
+							))}
+					</FlexGridContainer>
+				</div>
+			))}
+		{collection === 'venue' && !!referencesThis.length && (
+			<Divider sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
+				{referencesTimespanString(referencesThis)}
+			</Divider>
+		)}
+		{collection === 'venue' &&
+			referencesThis.map((thing) => (
+				<Tile
+					responsiveImage={thing.extra.cover}
+					backgroundStyle="center"
+					href={thing.extra.absolutePath}
+					containerHeight="30vh"
+				>
+					{'date' in thing.entry.data && (
 						<h4 class="center" style={{ marginBottom: 0, color: 'white' }}>
-							At this location from {timespanString(thing.entry.data.date, thing.entry.data.died)}
+							At this location {thing.entry.data.date?.getFullYear() || 'up'} to {thing.entry.data.died?.getFullYear()}
 						</h4>
-						<h3 class="center" style={{ marginBottom: 0 }}>
-							{thing.entry.data.title}
-						</h3>
-						<h4 class="center">{thing.extra.gigCount} gigs</h4>
-					</Tile>
-				))
-		}
-		{
-			Object.entries(sortedGigs)
-				.reverse()
-				.map(([year, gigs]) => (
-					<div class={`${yearWrapper}`} id={`h${year}`}>
-						<Divider href={`#y${year}`} sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
-							{year} ({gigs?.count})
-						</Divider>
-						<FlexGridContainer grid={gigs && gigs.count <= 4 ? { xs: 12, md: 6 } : { xs: 12, md: 6, lg: 3 }}>
-							{Object.values(gigs?.gigs)
-								.reduce((acc, monthGroup) => {
-									return [...acc, ...Object.values(monthGroup)]
-								}, [])
-								.map((gig) => (
-									<GigTile gig={gig} backgroundStyle="center" responsiveImageSizes={'smallGrid'} />
-								))}
-						</FlexGridContainer>
-					</div>
-				))
-		}
-		{
-			collection === 'venue' && !!referencesThis.length && (
-				<Divider sticky={true} top={theme.dimensions.subheaderHeight} smoothScroll={true}>
-					{referencesTimespanString(referencesThis)}
-				</Divider>
-			)
-		}
-		{
-			collection === 'venue' &&
-				referencesThis.map((thing) => (
-					<Tile
-						responsiveImage={thing.extra.cover}
-						backgroundStyle="center"
-						href={thing.extra.absolutePath}
-						containerHeight="30vh"
-					>
-						{'date' in thing.entry.data && (
-							<h4 class="center" style={{ marginBottom: 0, color: 'white' }}>
-								At this location {thing.entry.data.date?.getFullYear() || 'up'} to{' '}
-								{thing.entry.data.died?.getFullYear()}
-							</h4>
-						)}
-						<h3 class="center" style={{ marginBottom: 0 }}>
-							{thing.entry.data.title}
-						</h3>
-						<h4 class="center">{thing.extra.gigCount} gigs</h4>
-					</Tile>
-				))
-		}
+					)}
+					<h3 class="center" style={{ marginBottom: 0 }}>
+						{thing.entry.data.title}
+					</h3>
+					<h4 class="center">{thing.extra.gigCount} gigs</h4>
+				</Tile>
+			))}
 	</div>
 	<div data-tabid="blogs">
 		<FlexGridContainer grid={{ xs: 12, md: 6, lg: 3 }}>
-			{blogs.map((blog) => <BlogTile blog={blog} responsiveImageSizes={'grid'} backgroundStyle="center" />)}
+			{blogs.map((blog) => (
+				<BlogTile blog={blog} responsiveImageSizes={'grid'} backgroundStyle="center" />
+			))}
 		</FlexGridContainer>
 	</div>
-	{
-		images && (
-			<div data-tabid="images">
-				<ImageGallery images={Object.values(images)} />
-			</div>
-		)
-	}
+	{images && (
+		<div data-tabid="images">
+			<ImageGallery images={Object.values(images)} />
+		</div>
+	)}
 	<div data-tabid="vaultsessions">
 		<FlexGridContainer grid={{ xs: 12, md: 6, lg: 3 }}>
-			{
-				vaultSessions.map((vaultsession) => (
-					<Tile
-						href={vaultsession.extra.absolutePath}
-						title={vaultsession.entry.data.title}
-						label={formattedDate(vaultsession.entry.data.date)}
-						responsiveImage={vaultsession.extra.cover}
-						responsiveImageSizes={'grid'}
-						backgroundStyle="center"
-					/>
-				))
-			}
+			{vaultSessions.map((vaultsession) => (
+				<Tile
+					href={vaultsession.extra.absolutePath}
+					title={vaultsession.entry.data.title}
+					label={formattedDate(vaultsession.entry.data.date)}
+					responsiveImage={vaultsession.extra.cover}
+					responsiveImageSizes={'grid'}
+					backgroundStyle="center"
+				/>
+			))}
 		</FlexGridContainer>
 	</div>
 </ContentTabs>

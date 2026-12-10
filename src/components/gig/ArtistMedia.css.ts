@@ -9,3 +9,9 @@ export const artistWrapper = style({
 		}
 	}
 })
+
+export const playButtonWrapper = style({
+	borderRight: '1px solid black',
+	position: "absolute",
+	left: "0px",
+})

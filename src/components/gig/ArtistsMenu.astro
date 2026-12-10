@@ -10,6 +10,7 @@
 import { type ProcessedEntry } from '@src/util/collection.ts'
 import { artistLink, artistsMenuWrapper } from './GigsMenu.css'
 import { MenuLi } from '../Menu.css'
+import GigPlaybackVisualizer from './GigPlaybackVisualizer'
 
 interface Props {
 	artists: ProcessedEntry<'artist'>[]
@@ -19,15 +20,14 @@ const { artists } = Astro.props
 ---
 
 <ul is="artists-menu" class={artistsMenuWrapper}>
-	{
-		artists.map((artist) => (
-			<li class={MenuLi({ layout: 'vertical' })}>
-				<a class={`${artistLink}`} href={`#${artist.entry.id}`}>
-					{artist.entry.data.title} {artist.entry.data.origin ? '(' + artist.entry.data.origin + ')' : ''}
-				</a>
-			</li>
-		))
-	}
+	{artists.map((artist) => (
+		<li class={MenuLi({ layout: 'vertical' })}>
+			<a class={`${artistLink}`} href={`#${artist.entry.id}`}>
+				{artist.entry.data.title} {artist.entry.data.origin ? '(' + artist.entry.data.origin + ')' : ''}
+				<GigPlaybackVisualizer lineColor='rgba(255,255,255, 0.4)' artistId={artist.entry.id} client:only="preact" />
+			</a>
+		</li>
+	))}
 </ul>
 
 <script>
