@@ -21,3 +21,5 @@ minimumReleaseAgeExclude:
   - mapbox-gl@3.37.0
   - miniflare@5.20261208.1
   - wrangler@4.173.1
+  - '@astrojs/cloudflare@14.4.11'
+  - cf@1.1.0

@@ -1,7 +1,21 @@
 {
   "extends": "astro/tsconfigs/base",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "public", "media", "dist_media", "node_modules", "audio", "scripts", "docker"],
+  "include": [
+    ".astro/types.d.ts",
+    "**/*",
+    "./worker-configuration.d.ts",
+    ".cloudflare/types"
+  ],
+  "exclude": [
+    "dist",
+    "public",
+    "media",
+    "dist_media",
+    "node_modules",
+    "audio",
+    "scripts",
+    "docker"
+  ],
   "compilerOptions": {
     "jsx": "react-jsx",
     "strictNullChecks": true,
@@ -9,20 +23,43 @@
     "jsxImportSource": "preact",
     "skipLibCheck": true,
     "paths": {
-      "react": ["./node_modules/preact/compat/"],
-      "react-dom": ["./node_modules/preact/compat/"],
-      "react/jsx-runtime": ["./node_modules/preact/jsx-runtime"],
-      "react-dom/*": ["./node_modules/preact/compat/*"],
-      "@src/*": ["./src/*"],
-      "@node_modules/*": ["./node_modules/*"],
-      "@dist_media/*": ["./dist_media/*"],
+      "react": [
+        "./node_modules/preact/compat/"
+      ],
+      "react-dom": [
+        "./node_modules/preact/compat/"
+      ],
+      "react/jsx-runtime": [
+        "./node_modules/preact/jsx-runtime"
+      ],
+      "react-dom/*": [
+        "./node_modules/preact/compat/*"
+      ],
+      "@src/*": [
+        "./src/*"
+      ],
+      "@node_modules/*": [
+        "./node_modules/*"
+      ],
+      "@dist_media/*": [
+        "./dist_media/*"
+      ]
     },
     "types": [
       "unplugin-icons/types/astro",
-      "unplugin-icons/types/preact",
+      "unplugin-icons/types/preact"
     ]
   },
   "watchOptions": {
-    "excludeDirectories": ["dist", "public", "media", "dist_media", "node_modules", "audio", "scripts", "docker"]
+    "excludeDirectories": [
+      "dist",
+      "public",
+      "media",
+      "dist_media",
+      "node_modules",
+      "audio",
+      "scripts",
+      "docker"
+    ]
   }
 }

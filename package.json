@@ -15,10 +15,11 @@
     "astro": "astro",
     "media": "node ./scripts/generateMedia.mjs",
     "new": "node ./scripts/generateGig.mjs",
-    "audio": "docker compose up --build && node ./scripts/copyAudio.mjs"
+    "audio": "docker compose up --build && node ./scripts/copyAudio.mjs",
+    "generate-types": "wrangler types"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261209.1",
+    "@cloudflare/workers-types": "^5.20261210.1",
     "@hbsnow/rehype-sectionize": "^1.0.7",
     "@iconify-json/iconoir": "^1.2.12",
     "@svgr/core": "^8.1.0",
@@ -56,7 +57,7 @@
     "@types/node": "^26.6.12",
     "@vanilla-extract/css": "^1.21.3",
     "@vanilla-extract/dynamic": "^2.1.5",
-    "astro": "^7.5.0",
+    "astro": "^7.5.1",
     "autoprefixer": "^10.7.1",
     "clusterize.js": "^1.0.0",
     "cssnano": "^10.1.1",

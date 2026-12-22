@@ -31,3 +31,13 @@ _drafts/
 shared/
 
 collections.db
+media-generation.db
+
+worker-configuration.d.ts
+.cloudflare/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

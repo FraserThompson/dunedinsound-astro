@@ -7,7 +7,7 @@ import Database from 'better-sqlite3'
 
 const INPUT_DIR = 'media'
 const OUTPUT_DIR = 'dist_media'
-const MEDIA_DB = '.astro/media-generation.db'
+const MEDIA_DB = 'media-generation.db'
 
 // These are the widths of the image proxies generated
 const widths = [400, 800, 1600, 3200]

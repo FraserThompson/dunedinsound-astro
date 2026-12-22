@@ -11,6 +11,7 @@ const ignoredDirs = [".astro", "dist", "public", "media", "dist_media", "node_mo
 
 // https://astro.build/config
 export default defineConfig({
+	output: 'static',
 	integrations: [mdx(), preact({ compat: true })],
 	markdown: {
 		processor: unified({
