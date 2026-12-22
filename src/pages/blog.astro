@@ -15,7 +15,7 @@ interface Props {
 
 const { entries, selectedTag } = Astro.props
 
-const blogs = entries || (await loadAndFormatCollection('blog'))
+const blogs = entries || (await loadAndFormatCollection('blog', undefined, true))
 ---
 
 <SidebarLayout poo={{ title: 'Blog' }}>
