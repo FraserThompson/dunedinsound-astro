@@ -11,13 +11,13 @@ import CompactPlayer from '@src/components/CompactPlayer'
 
 In 2016 I bought twenty JLI-61A electret condenser capsules from a company in the USA for a grand total of $86NZD, or 0.66 weeks of rent in 2016 money. Today, after a decade of shoving them in my ears/pocket/backpack, I'm down to just one operational capsule. So it's time to get more.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['jli61a']} caption="The lone survivor"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['jli61a']} caption="The lone survivor"/>
 
 Quick recap: my approach for all [dunedinsound.com](http://dunedinsound.com) audio recordings is to glue microphones into earplugs and shove them in my ears. This way I can get a decent sounding recording without having to find a place to put a portable recorder, or harass the sound person for a lineout or whatever. I can just stand around and record roughly what I would hear if I didn't have microphones in my ears.
 
 As we know, live music is very loud. So the other key to this approach is a modification to the microphone capsules called the Linkwitz mod after Siegfried Linkwitz who invented it.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['linkwitz']} caption="Shoutout Siegfried Linkwitz"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['linkwitz']} caption="Shoutout Siegfried Linkwitz"/>
 
 Without this mod, the audio would be a distorted garbled mess because these microphones are designed for sensitivity at the expense of high volume handling. And all it requires is slicing a trace on the tiny PCB on the back of the capsule, and building a little circuit with a battery to power them.
 
@@ -70,13 +70,13 @@ To build this you will need:
 
 And here's a really rough circuit diagram:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['diagram']} alt="Circuit diagram"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['diagram']} alt="Circuit diagram"/>
 
 Interpreting circuit diagrams can take some getting used to, especially when they're handrawn by me, but if you trace the circuit carefully you should be able to build it. If it helps to visualize things, this is how I laid out mine:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['circuit2']} caption="Capacitors and resistors inserted"/>
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['circuit3']} caption="Closer view of resistors"/>
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['circuit1']} caption="Rear of the PCB ready for soldering and snipping"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['circuit2']} caption="Capacitors and resistors inserted"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['circuit3']} caption="Closer view of resistors"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['circuit1']} caption="Rear of the PCB ready for soldering and snipping"/>
 
 PRO TIP: Test the circuit outside of the enclosure before soldering it to the mini-XLR connector since it'll be a lot more annoying to work on after that point.
 
@@ -90,15 +90,15 @@ Every previous iteration of this design I've used electrolytic capacitors. These
 
 For my choice of pocketable enclosure with big capacitors, the smallest 9v power source I can fit is 3 x 3v CR1632 button cells for a capacity of about 130mAh (voltage adds up in series, so 3x3 is 9v). At that capacity and my typical gig recording velocity they will last for around 3 months.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['fit-check']} caption="How much space there is for batteries in my enclosure"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['fit-check']} caption="How much space there is for batteries in my enclosure"/>
 
 If you have more space you could go for 3 x CR2023 which will last longer, and if you have even more, a typical 9v alkaline battery has like 550mAh capacity so will last ages.
 
 I taped my three CR1632's together into a nice little nugget then used washers soldered on wires as terminals.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['little-battery']} alt="The battery nugget"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['little-battery']} alt="The battery nugget"/>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['terminals']} alt="Washes on wires as terminals"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['terminals']} alt="Washes on wires as terminals"/>
 
 My previous battery was a 9v L1022 remote controller battery, which I don't recommend since they're really hard to find and only 38mAh capacity.
 
@@ -110,15 +110,15 @@ The resistors in this circuit serve two jobs as I understand: they regulate the 
 
 I like to decouple the microphones from the battery box so I can swap out the capsule assembly without messing with the circuit. I also use a locking mini XLR connector to avoid loose connections out in the field. And for the output I usually cut like 20cm off the end of a cable with a 3.5mm stereo jack and use that, because I am apparently incapable of building 3.5mm stereo cables which don't crackle and pop at the slightest movement. So I just harvest them instead.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['minixlrhole']} caption="Hole drilled for mini XLR jack"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['minixlrhole']} caption="Hole drilled for mini XLR jack"/>
 
 I also decided to shield the case with aluminium tape. Probably overkill, but may as well (radio frequencies are everywhere). I then added another layer of electrical tape to prevent stuff shorting out. 
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['shielding']} caption="Aluminium tape for shielding"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['shielding']} caption="Aluminium tape for shielding"/>
 
 This is what everything looks like in the box:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['complete-box']} caption="Completed box"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['complete-box']} caption="Completed box"/>
 
 ## The capsules
 
@@ -126,7 +126,7 @@ This is what everything looks like in the box:
 
 Since the POM-2739L-HD3-R expose all three solder pads, we don't need to do any modifications to them. Hooray! We do the 2-wire version of the linkwitz mod since it means we can use standard audio cables and connectors, so we'll need to bridge the Drain and Ground pads and treat these as one pad. The shield on our cable should go to this pad, and the core should go to the Source pad. I put a blob of hot glue on the back after testing them to protect the fragile solder pads from strain.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['glued-capsule']} caption="After soldering and dropping hot glue on the back"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['glued-capsule']} caption="After soldering and dropping hot glue on the back"/>
 
 You may also have read about the 3-wire version of the Linkwitz mod. I've always wondered if there's any difference between them. Apparently they're electrically identical, the difference is the 2-wire version runs the audio through the chassis of the capsule, meaning if you touch it on metal or sweaty skin or something it might introduce infetterence. But since we're sealing them inside silicone earplugs this isn't an issue.
 
@@ -148,15 +148,15 @@ I use a figure 8 cable with two cores and screen, then I separate this so it goe
 
 Get cheap AliExpress ones with removable filters then you can replace the filter with a mic capsule. Then use some epoxy (I use Araldite) to glue them in.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['glued-in']} caption="Capsule glued into earplugs with epoxy"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['glued-in']} caption="Capsule glued into earplugs with epoxy"/>
 
 If you can, find the ones that look like this unless you're a large eared individual:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['good-earplugs']} alt="Good earplugs" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['good-earplugs']} alt="Good earplugs" objectFit="contain"/>
 
 For this rebuild I got ones that look like this and for my ears they're too big and don't fit as well:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['bad-earplugs']} alt="Bad earplugs" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['bad-earplugs']} alt="Bad earplugs" objectFit="contain"/>
 
 ## Measurements and samples
 
@@ -166,13 +166,13 @@ Volume was kept the same between tests then normalized to -1db from 96khz 32-bit
 
 I compared the new circuit and capsules against the old circuit and capsules, and also threw in the Roland CS-10EM off the shelf binaural headphones for good measure.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-fit']} caption="Frequency response graph from a sweep played through headphones" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-fit']} caption="Frequency response graph from a sweep played through headphones" objectFit="contain"/>
 
 The data shows the frequency response is very similar between both sets of capsules. The Roland set seems to have fatter bass, but I think this could be due to placement (they stick out physically a lot further, which brings them closer to the headphone drivers, enhancing the proximity effect).
 
 It gets interesting in the 16-20khz range, where the WM-61A manages to be strikingly flat, and the POM-2739L-HD3-R rolls off quite sharply. Most adults won't be hearing much in this range, but it does indicate why the WM-61A were so revered as measurement microphones.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-highend']} caption="A closer look at the high end response" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-highend']} caption="A closer look at the high end response" objectFit="contain"/>
 
 I also took some audio sample recordings through my headphones for subjective comparison (song is [Dare by Dale Kerrigan](https://dalekerrigan.bandcamp.com/track/dare)):
 
@@ -202,17 +202,17 @@ client:load />
 
 And here's a frequency response graph generated from these samples:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sample']} caption="Frequency response graph from music samples played through headphones" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sample']} caption="Frequency response graph from music samples played through headphones" objectFit="contain"/>
 
 Just for the sake of it here's the response graph from a sweep through my speakers, which will obviously also be measuring my room but my speakers are more accurate than my headphones so it could tell us something:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['speaker-sweep']} caption="Frequency response graph from a sweep played through speakers" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['speaker-sweep']} caption="Frequency response graph from a sweep played through speakers" objectFit="contain"/>
 
 They definitely have a different tonality but it's hard to tell which I prefer.
 
 Oh, and by the way, this is the old capsules measured in the new box (blue) vs the old box (green) (the only real difference between them is the old has electrolytic capacitors and the new has more expensive polyester ones):
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-different-box']} caption="Frequency response graph from a sweep recorded with the same capsules but different boxes" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-different-box']} caption="Frequency response graph from a sweep recorded with the same capsules but different boxes" objectFit="contain"/>
 
 Maybe there's a little bit of something happening up there with the electrolytic capacitors peaks being a bit more "peaky" at the high end compared to the polyester ones? But I'm not sure if that couldn't be explained by subtle differences in headphone positioning. I think this is reaching the limits of my janky testing setup.
 
@@ -268,7 +268,7 @@ To answer the question I posed at the start: No, it seems like electret condense
 
 Here in New Zealand the value propositions are complicated by shipping costs, for example 10 JLI-61A's is only $19USD, but then the cheapest shipping is $54USD, which comes out to $126NZD. Meanwhile, I got my PUI audio capsules from Element14, which has free shipping for orders over like $100NZD, so even though I paid more per capsule I paid less overall (and was able to throw in a couple of extra things I needed). So even though in the rest of the world the JLI-61A are cheaper, here they're kind of not. Which makes the exploration of alternatives a useful exercise.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['shipping-expensive']} caption="Typical NZ online shopping experience" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['shipping-expensive']} caption="Typical NZ online shopping experience" objectFit="contain"/>
 
 There are other options, like the Primo EM258, but I don't know if it's Linkwitz moddable... It doesn't look like it exposes the trace. There's some on AliExpress but I don't trust that they're genuine. And there's also [this place](https://micverve.com/) which sells them (as well as old stock WM-61A apparently?) and with really cheap shipping, but again I'm not sure how reliable they are. 
 

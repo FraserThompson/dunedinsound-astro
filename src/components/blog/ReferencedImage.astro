@@ -1,0 +1,28 @@
+---
+import Image from '../LightboxImage.astro'
+import Image2 from '../Image2.astro'
+import { getResponsiveImage } from '@src/util/image'
+
+interface Props {
+	imageDir: string
+	alt: string
+	caption?: string
+	href?: string
+}
+
+const { imageDir, alt, caption, href } = Astro.props
+const image = await getResponsiveImage(imageDir)
+
+if (!image) {
+	throw new Error(`Responsive image not found: ${imageDir}`)
+}
+---
+
+{href ? (
+	<a class="lightboxImage" href={href}>
+		<Image2 responsiveImage={image} alt={alt} size="textContainer" />
+		{caption && <em set:html={caption} />}
+	</a>
+) : (
+	<Image responsiveImage={image} alt={alt} caption={caption} size="textContainer" />
+)}

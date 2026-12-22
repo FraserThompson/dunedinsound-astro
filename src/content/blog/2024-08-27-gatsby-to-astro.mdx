@@ -41,7 +41,7 @@ First it became clear my site (with over 20,000 images, many 100mb+ MP3 files, a
 
 But as of earlier this year my build time was back to four hours or more. Which was pretty annoying and really hurt my dev workflow.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['gatsby-sad']} alt="An hour to bring up a dev server..."/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['gatsby-sad']} alt="An hour to bring up a dev server..."/>
 
 The second, and biggest impetus for the switch, was [Gatsby being sold to some trash SAAS company](https://www.netlify.com/press/netlify-acquires-gatsby-inc-to-accelerate-adoption-of-composable-web-architectures/), who then [fired everyone and made it clear they're not interested in collaborating with the open source community anymore](https://github.com/gatsbyjs/gatsby/issues/38696). So I'm out. Gatsby is dead.
 
@@ -101,13 +101,13 @@ Web Components API on its own is neat, but Astro provides a really nice framewor
 
 Instead of defining a GraphQL schema like in Gatsby (or allowing it to be inferred), we have this concept of [“content collections”](https://docs.astro.build/en/guides/content-collections/) in Astro. These can automatically generate types for typescript (very nice), and allow you to generate a page dynamically from a slug for each “entry” in the collection.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['collection-schema']} alt="Schema for a gig"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['collection-schema']} alt="Schema for a gig"/>
 
 Out of the box they're fairly simple, only offering access to frontmatter fields, which probably works for most users. But, in classic Astro style, you can roll your own methods for doing just about anything to these guys.
 
 For my purposes I defined an interface for adding “extra” fields to the built in collection entries, and then made a [loadAndFormatCollection method](https://github.com/FraserThompson/dunedinsound-astro/blob/main/src/util/collection.ts) which I would use instead of the built in getCollection method, to return collection entries with my computed fields attached.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['collection-extra']} alt="The interfaces data added to my collection type entries"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['collection-extra']} alt="The interfaces data added to my collection type entries"/>
 
 For example, all entries would get an absolutePath, and a cover image. Gig entries would have their related entities (Artists and Venues) queried and attached, to save having to query this information multiple times in multiple places. And this also made it possible to bypass Astro's built in image system and use my own.
 
@@ -151,11 +151,11 @@ Then it was just a matter of coming up with a convention for storing media, and 
 
 The convention I settled on was `filename/[contentdigest].[width].webp`. Then I made a [ResponsiveImage class](https://github.com/FraserThompson/dunedinsound-astro/blob/main/src/util/ResponsiveImage.ts) which absorbs a directory of these images and parses them into srcsets and sizes to use with an image tag.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['media-dirs']} alt="An example of image proxies"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['media-dirs']} alt="An example of image proxies"/>
 
 Then I just wrote a [simple script](https://github.com/FraserThompson/dunedinsound-astro/blob/main/scripts/generateMedia.mjs) which uses Sharp to generate WEBP proxies in various sizes and spits them out following my convention. It generates a content digest of each file which it can compare to input file metadata to know if it's changed and needs to generate a new one (the same method I used for the `fastHash` option in Gatsby).
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['cache-busting']} alt="The code which determines if files have changed"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['cache-busting']} alt="The code which determines if files have changed"/>
 
 I tested this on a subset of media and found it to be very fast, much faster than Gatsby which tended to linger on “processing images” while it was doing *something*. Even on a mechanical disk it took minutes to check existing files for changes, and not much longer to generate proxies.
 
@@ -179,7 +179,7 @@ So my goal was mobile first but desktop enhanced. Mobile functional, desktop flo
 
 An example of this philosophy is the fixed side nav on desktop. Desktop monitors are wide, so it's ok to sacrifice some horizontal real estate to a fixed navigation element if it makes users lives easier. And with so much content, ease of navigation is especially important. The point of the site isn't just one gig/artist/venue, it's the mise en scene. Then on mobile this navigation can just collapse down into a menu.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['gig-page']} alt="The gig page on desktop"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['gig-page']} alt="The gig page on desktop"/>
 
 Also on desktop we don't have to make click targets big enough for people's fingers, so I made the UX elements smaller. A half-competent mouse user can usually click things pretty accurately, and smaller UX elements means more room for the rest of the layout.
 
@@ -205,7 +205,7 @@ Removing the large files from my public directory so neither Astro or Vite knew 
 
 I ended up on a system where they're in `dist_media` which is symlinked into the `dist` directory on deploy, so there's only one copy of the files and neither Astro nor Vite need to care about them. I also had to remember to add this directory to the exclude list in all the configs to stop typescript and vite from looking at them or my dev server got very slow.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['dist']} alt="Contents of the dist folder"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['dist']} alt="Contents of the dist folder"/>
 
 I also bought an SSD to see if that improved things (they've gotten so cheap) and formatted it with the new [Windows 11 dev drive](https://learn.microsoft.com/en-us/windows/dev-drive/) (it uses ReFS which supposedly improves performance for a bunch of devvy stuff).
 
@@ -215,7 +215,7 @@ The next breakthrough came when I optimized the globbing stuff in `collection.ts
 
 By doing this I was able to get the entire build process down to under a minute. Which is a big improvement on 4 hours. You don't really notice the benefits of being able to iterate and ship quickly until your build process takes 4 hours.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['build-done']} alt="Fast build"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['build-done']} alt="Fast build"/>
 
 ## Deploying it
 
@@ -225,7 +225,7 @@ Since I'm just using the S3 CLI I can adjust the concurrency and consume more of
 
 My new dist directory is ~100gb, compared to Gatsby's ~260gb (some of this will also be because the full resolution JPGs are now compressed with MozJPEG) which will also save a bit of money in hosting costs.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['deleted']} alt="Deleting my old S3 bucket"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['deleted']} alt="Deleting my old S3 bucket"/>
 
 ## Final thoughts
 
@@ -233,9 +233,9 @@ The product of all this work is, I believe, easier to use, significantly faster,
 
 I meant to measure the difference in payload size but I forgot. But what's cool is how some pages require no JavaScript, or very little. The homepage for example contains no React components so it only sends 5kb of JavaScript. In contrast, every page on my Gatsby site shipped a JavaScript bundle which included React.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['pagespeed_desktop']} alt="Pagespeed performance score on desktop"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['pagespeed_desktop']} alt="Pagespeed performance score on desktop"/>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['pagespeed_mobile']} alt="Pagespeed performance score on mobile"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['pagespeed_mobile']} alt="Pagespeed performance score on mobile"/>
 
 I also feel far more confident that this version of the site will remain maintainable for a longer term than Gatsby. I hopefully shouldn't have to delve into Astro's source code to solve niche problems.
 

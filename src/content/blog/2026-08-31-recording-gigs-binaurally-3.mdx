@@ -17,7 +17,7 @@ Quick background for the uninitiated: I bootleg live music via a custom DIY reco
 
 ### <a href="https://www.jlielectronics.com/microphone-capsules/jli-61a/" target="_blank">JLI Electronics JLI-61A</a>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['jli_61a']} alt="JLI-61A product photo" maxWidth="200px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['jli_61a']} alt="JLI-61A product photo" maxWidth="200px"/>
 
 Created to replace the Panasonic WM-61A after they were discontinued. This is what most of my recordings were done with, and what I attempted to find a replacement for in the previous article. 
 
@@ -31,7 +31,7 @@ Created to replace the Panasonic WM-61A after they were discontinued. This is wh
 
 ### <a href="https://nz.element14.com/pui-audio/pom-2739l-hd3-r/microphone-omni-2-2kohm-39db/dp/4411246" target="_blank">PUI Audio POM-2739L-HD3-R</a>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['pui']} alt="PUI Audio POM-2739L-HD3-R product photo" maxWidth="200px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['pui']} alt="PUI Audio POM-2739L-HD3-R product photo" maxWidth="200px"/>
 
 A modern electret condenser capsule design which doesn’t attempt to be a WM-61A clone. It also exposes three solder pads, meaning no modification is required. Fun fact: PUI Audio created the first PCB mounted electromechanical buzzer in 1973.
 
@@ -45,7 +45,7 @@ A modern electret condenser capsule design which doesn’t attempt to be a WM-61
 
 ### <a href="https://www.aliexpress.com/item/1005003457441785.html" target="_blank">“Panasonic WM-61A” from Crabeccs on Aliexpress</a>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['crabeccs-wm61a']} alt="Crabeccs WM-61A product photo" maxWidth="200px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['crabeccs-wm61a']} alt="Crabeccs WM-61A product photo" maxWidth="200px"/>
 
 There are a handful of sellers claiming to have genuine Panasonic WM-61A for sale on Aliexpress, the biggest is Crabeccs whose claim is “we specially contacted the agents of Panasonic in Japan to provide buyers with brand new original WM-61A”. It remains to be seen whether they’re actually genuine
 
@@ -59,7 +59,7 @@ There are a handful of sellers claiming to have genuine Panasonic WM-61A for sal
 
 ### <a href="https://micverve.com/collections/5-8-6-0mm/products/panasonic-wm-61a-omni-directional-electret-condenser-microphone" target="_blank">“Panasonic WM-61A” from Micverve</a>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['micverve-wm61a']} alt="Micverve WM-61A product photo"  maxWidth="200px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['micverve-wm61a']} alt="Micverve WM-61A product photo"  maxWidth="200px"/>
 
 Another supposedly genuine Panasonic WM-61A, sold via a specialist supplier who also sell a bunch of other extremely niche products for field recording. They claim to have “mastered the precise identification of counterfeit components.” I will be the judge of that.
 
@@ -73,7 +73,7 @@ Another supposedly genuine Panasonic WM-61A, sold via a specialist supplier who 
 
 ### <a href="https://www.roland.com/ca/products/cs-10em/" target="_blank">Roland CS-10EM</a>
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['cs10-em']} alt="Roland CS-10EM product photo" maxWidth="200px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['cs10-em']} alt="Roland CS-10EM product photo" maxWidth="200px"/>
 
 These are included out of interest as an off-the-shelf non DIY version of what I’m doing by gluing capsules in earplugs.
 
@@ -89,7 +89,7 @@ These are included out of interest as an off-the-shelf non DIY version of what I
 
 Methodology: Microphones in earplugs, Beyerdynamic DT880 over ears, 10-20k frequency sweep recorded via Zoom H1E at 32-bit 96khz then graphed via Room EQ Wizard. Not the most scientific method since it also measures the frequency response of my headphones, but as a like for like comparison it’s sufficient. 
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-final']} alt="Frequency sweep comparison graph" caption="blue=roland, lightgreen=micverve, purple=crabeccs, darkgreen=pui, yellow=jli" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-final']} alt="Frequency sweep comparison graph" caption="blue=roland, lightgreen=micverve, purple=crabeccs, darkgreen=pui, yellow=jli" objectFit="contain"/>
 
 The low and midrange are practically identical between all capsules (aside from the Roland's low end bump, which I think could be due to closer proximity to the headphone drivers), it’s only on the high end where things get interesting.
 
@@ -147,7 +147,7 @@ Turned out for some reason they’re fussy about the value of the resistor in th
 
 The second bit of weirdness which had me tearing my hair out for days was when I first tested them and this was the result:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-all']} alt="Frequency sweep comparison graph" caption="lightgreen=jli, purple=pui, darkgreen=crabeccs, pink=micverve" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-all']} alt="Frequency sweep comparison graph" caption="lightgreen=jli, purple=pui, darkgreen=crabeccs, pink=micverve" objectFit="contain"/>
 
 It didn’t make sense, why would the Micverve capsules behave so differently on the low-end from every other electret condenser capsule I’d tested? I tried two other capsules from the batch I bought in case it was a normal variance between them, but they all behaved exactly the same. I 
 
@@ -161,11 +161,11 @@ My next theory was that maybe the act of gluing the back of the capsules altered
 
 Anyway, I did a test of the raw capsules, only Linkwitz modded with nothing else done to them. And lo and behold:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-plugged-vs-unplugged']} alt="Comparison between capsules with glue vs loose" caption="green=glued, yellow=loose" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-plugged-vs-unplugged']} alt="Comparison between capsules with glue vs loose" caption="green=glued, yellow=loose" objectFit="contain"/>
 
 So I’d found the issue (or so I thought), gluing the back of the capsule reduces bass response. I replicated this many many times and two distinct groups formed.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-insane']} alt="Frequency sweep comparison graph" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-insane']} alt="Frequency sweep comparison graph" objectFit="contain"/>
 
 I emailed Micverve with these findings and whether there’s some reason why the back needs to be clear. They came back with:
 
@@ -181,19 +181,19 @@ So that confirms it isn’t simply blocking the rear that causes the issue, mayb
 
 Next experiment: A different glue, instead of Araldite two part epoxy I used superglue. Bingo:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['sweep-fixed-micverve']} caption="Ignore the top end differences, probably due to them being loose rather than in earplugs" objectFit="contain"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['sweep-fixed-micverve']} caption="Ignore the top end differences, probably due to them being loose rather than in earplugs" objectFit="contain"/>
 
 After replicating this result again, I concluded that there must be something about two-part epoxy which breaks the Micverve WM-61A. I’m still not 100% sure what, but I do know that the curing process for epoxy resin is exothermic, maybe that heat was enough to alter the internals of the capsule. But why only the Micverve ones? I’ve been using Araldite for years and never experienced anything like this.
 
 The fact that they behave so differently leads me to consider that they might actually be genuine? Other users seem to agree, including this ultrasound guy who is very impressed by the high-end extension.
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['review']} alt="A glowing review of the Micverve WM-61A" maxWidth="350px"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['review']} alt="A glowing review of the Micverve WM-61A" maxWidth="350px"/>
 
 The Crabeccs I don’t believe are genuine, because if they were they’d surely behave like the Micverves. I'd love to know for sure though.
 
 Micverve also seem to actually care, like they replied to my emails quickly, they sell loads of weirdly niche electret condenser capsule related products, including assembled microphones and this really cool soldering jig which I recommend to anyone who solders electret condenser capsules frequently:
 
-<Image size="blog" responsiveImage={frontmatter.responsiveImages['solderingjig']} alt="Really cool aluminium soldering jig"/>
+<Image size="textContainer" responsiveImage={frontmatter.responsiveImages['solderingjig']} alt="Really cool aluminium soldering jig"/>
 
 So yeah. Micverve. Good guys.
 

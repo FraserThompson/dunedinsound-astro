@@ -1,0 +1,16 @@
+section.heading {
+	padding-top: 1em !important;
+}
+
+.heading h2 {
+	width: 100%;
+	font-size: 2em !important;
+	line-height: 1em !important;
+	padding: 0 !important;
+	text-transform: uppercase;
+
+	a {
+		color: black !important;
+		text-shadow: 2px 2px rgb(130, 9, 51) !important;
+	}
+}
